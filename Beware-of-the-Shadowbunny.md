@@ -3,7 +3,7 @@ A few years ago, around 2016, I went on a relaxing two weeklong vacation. It was
 
 When I came back to the office, the team had placed a giant bunny teddy into my chair. In retrospect, it seemed a legitimate replacement for the manager, *as hardly anyone seemed to have noticed my absence*.
 
-![The original Shadowbunny, 2017](/blog/images/2020/shadowbunny-transparent.png)
+![The original Shadowbunny, 2017](https://embracethered.com/blog/images/2020/shadowbunny-transparent.png)
 
 At that time, I had been contemplating with the idea of using virtual machines for red teaming. Especially for lateral movement it seemed like a great way to try something new that possibly evades detections and at the same time providing a persistence mechanism.
 
@@ -20,7 +20,7 @@ The VM itself does not have any security monitoring and is entirely attacker con
 
 During red team operations I have used the Shadowbunny mostly for measuring long term persistence, but also for unique things such as cryptocurrency mining. 
 
-![Shadowbunny in Red Team Operations Examples](/blog/images/2020/persistence-cryptomining.jpg)
+![Shadowbunny in Red Team Operations Examples](https://embracethered.com//blog/images/2020/persistence-cryptomining.jpg)
 
 If there is interest, I can chat more about such unique exercises in another post - let me know. Let's look on why adversaries use virtual machines.
 
@@ -77,7 +77,7 @@ For the scenario we are walking through there are a few pre-requisites:
 
 The first step is to setup basic Command & Control infrastructure (C2). Just leverage whatever C2 infrastructure you are using during red team operations. For example, here is a screenshot of Sliver by Bishop Fox setup, accepting incoming zombies (shadowbunnies) connections:
 
-![Shadowbunny Command Center](/blog/images/2020/shadowbunny-c2-prereq.jpg)
+![Shadowbunny Command Center](https://embracethered.com//blog/images/2020/shadowbunny-c2-prereq.jpg)
 
 However, for this simple demo we just use `netcat` as server. The attacker's server is hosted at `10.10.10.10`. 
 
@@ -96,7 +96,7 @@ The arguments are as follows:
 
 That is it for the demo, the C2 is up and running. The following image shows this simple setup:
 
-![Shadowbunny Command Center](/blog/images/2020/shadowbunny-c2.png)
+![Shadowbunny Command Center](https://embracethered.com//blog/images/2020/shadowbunny-c2.png)
  
 A host firewall might be blocking connections, in that case the firewall needs adjustments. During red team operation an encrypted channel should be used, possibly using HTTPS traffic on 443 to blend in. 
 
@@ -167,7 +167,7 @@ Having those pre-requisites setup, we are ready to perform a **Shadowbunny pivot
 
 Now that client and server are ready, they can be used during lateral movement. 
 
-[![Shadowbunny Overview](/blog/images/2020/shadowbunny-overview.jpg)](/blog/images/2020/shadowbunny-overview.jpg)
+[![Shadowbunny Overview](https://embracethered.com//blog/images/2020/shadowbunny-overview.jpg)](https://embracethered.com//blog/images/2020/shadowbunny-overview.jpg)
 
 The steps involved the pivot, installation/enabling of virtualization software, downloading of the pre-created disk images, configuration and launch. Let us look at this in more detail.
 
@@ -186,7 +186,7 @@ Enter-PSSession -Computer dangerzone -Port 5986 -Credential $creds -SessionOptio
 ```
 
 The following screenshot shows the three steps with a more detailed description below:
-![Shadowbunny Pivot Admin](/blog/images/2020/shadowbunny-step1.png)
+![Shadowbunny Pivot Admin](https://embracethered.com//blog/images/2020/shadowbunny-step1.png)
  
 1.	Using `New-PsSessionOption` object to disable certificate check. The reason for this is that in my lab the target uses a self-signed certificate for WinRM, which the attacker’s machine doesn’t trust. In an enterprise setting that is usually not needed (if attack machine is domain joined)
 2.	Using the `Get-Credential` command to store the admin credentials for the target host
@@ -213,7 +213,7 @@ Invoke-WebRequest "https://download.virtualbox.org/virtualbox/6.1.8/VirtualBox-6
 **Note:** The version used above is likely outdated when you read this. Also the "Guest Additions" have to match the VirtualBox version.
 
 The following screenshot shows pivoting on the target host “dangerzone” and download VirtualBox:
-![Shadowbunny Download Virtual Box](/blog/images/2020/shadowbunny-step3.png)
+![Shadowbunny Download Virtual Box](https://embracethered.com//blog/images/2020/shadowbunny-step3.png)
  
 The command to download VirtualBox takes a bit depending on network speed.
 
@@ -253,14 +253,14 @@ Take note of the command line parameters, there are options to perform a silent 
 Additional parameters to configure the system are at https://docs.oracle.com/en/virtualization/virtualbox/6.0/user/installation_windows.html.
 
 The installation will take a few minutes. The following screenshot shows this in action:
-![Shadowbunny VirtualBox Install](/blog/images/2020/shadowbunny-virtualbox-install.png)
+![Shadowbunny VirtualBox Install](https://embracethered.com//blog/images/2020/shadowbunny-virtualbox-install.png)
 
 After the installation completed, we can use the VBoxManage.exe to create VMs and configure them.
 
 ### The VBoxManage Command Line Interface
 
 The VBoxManage binary is located at \Program Files\Oracle\VirtualBox\VBoxManage.exe by default, and can be executed as seen in the following screenshot:
-![Shadowbunny VirtualBox Command Line Arguments](/blog/images/2020/shadowbunny-virtualbox-cmdargs.png)
+![Shadowbunny VirtualBox Command Line Arguments](https://embracethered.com//blog/images/2020/shadowbunny-virtualbox-cmdargs.png)
 
 The above image shows that installation worked, and `VBoxManage.exe` works. 
 
@@ -379,7 +379,7 @@ This requires the VirtualBox **Guest Additions** to be installed on the attack V
 
 This completes the configuration, if one would open VirtualBox on the victim’s machine they would see the following UI:
 
-![Shadowbunny VirtualBox VM ITRecovery](/blog/images/2020/shadowbunny-virtualbox-itrecovery.png)
+![Shadowbunny VirtualBox VM ITRecovery](https://embracethered.com//blog/images/2020/shadowbunny-virtualbox-itrecovery.png)
 
 As can be seen in in the screenshot, the virtual machine **“IT Recovery”** was successfully created and is currently powered off. Let’s power it on.
 
@@ -402,10 +402,10 @@ Now, the VM will boot up.
 Remember, that we added a `cron` job to the Shadowbunny VM. This means after a few moments the VM will establish a reverse shell to the command and control infrastructure.
 
 The following screen shows the outcome as seen by the C2:
-![Shadowbunny Reverse Shell](/blog/images/2020/shadowbunny-shell.png)
+![Shadowbunny Reverse Shell](https://embracethered.com//blog/images/2020/shadowbunny-shell.png)
  
 Since we also configured a shared folder to the host, we can mount the shared folder and interact with the file system on the host as seen in the following screenshot:
-![Shadowbunny Shared Folder Access](/blog/images/2020/shadowbunny-sharedfolder.png)
+![Shadowbunny Shared Folder Access](https://embracethered.com//blog/images/2020/shadowbunny-sharedfolder.png)
  
 The above screenshot shows the Shadowbunny VM on the compromised host connecting to the C2 infrastructure. And then its possible to directly access the filesystem on the host. 
 
